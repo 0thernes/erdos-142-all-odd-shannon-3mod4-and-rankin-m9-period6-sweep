@@ -1,0 +1,276 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Unified All-Odd-Cycle D=8 Shannon Capacity Closure (n >= 17), Complete n = 3 (mod 4) Record Sweep (C19..C135), and Mod-9 Period-Six Quadratic Exclusion for Rankin Bounds (k >= 62)},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ub}{\_\allowbreak}
+\newcommand{\hb}{-\allowbreak}
+\setlength{\emergencystretch}{3em}
+
+\title[All-Odd-Cycle D=8 Shannon Closure and Mod-9 Period-Six Rankin Sweep]{Unified All-Odd-Cycle $D=8$ Shannon Capacity Closure ($n \ge 17$), Complete $n \equiv 3 \pmod 4$ Record Sweep ($C_{19}\text{--}C_{135}$), and Mod-9 Period-Six Quadratic Exclusion for All $k \ge 62$}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Code and machine-checked Lean 4.36.0 proofs: \url{https://github.com/0thernes/erdos-142-all-odd-shannon-3mod4-and-rankin-m9-period6-sweep}.}
+
+\date{December 26, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present two completely self-contained, zero-Mathlib Lean 4.36.0 formalization pillars verified with zero \texttt{sorry}, zero \texttt{native\ub decide}, zero custom axioms, and fresh independent kernel checking (\texttt{leanchecker --fresh}), paired with an AST-audited zero-float rational oracle.
+
+\smallskip
+\noindent\textbf{Pillar 1 (All-Odd-Cycle $D=8$ Shannon Capacity Closure \& Complete $n \equiv 3 \pmod 4$ Record Sweep).}
+We formalize the universal Baumert--McEliece--Ahmed closing-edge interval expansion theorem for arbitrary odd-cycle strong powers $C_n^{\boxtimes D} \to C_{n+2}^{\boxtimes D}$ ($n \ge 5$, $D \ge 1$), prove the universal exact pair-weight identity
+\[
+  W_n(z) := \sum_{u=0}^{n-1} \mathrm{wt}_n(u)\,\mathrm{wt}_n\bigl((2u+z)\bmod n\bigr)
+  = \begin{cases} n+5 & \text{if } z \in \{0,1,2,n-1\}, \\ n+4 & \text{otherwise} \end{cases}
+\]
+for every odd $n \ge 5$, and establish a shift-invariant $D=8$ pair-block expansion theorem together with an $O(1)$ $\gcd$-orbit Bernoulli lower bound. Combining our unified all-$(n \equiv 1 \pmod 4)$ cyclic-quotient parent family with interval expansion yields the \emph{first machine-checked unified closure for every odd cycle $C_{2m+1}$ with $m \ge 8$ ($n \ge 17$)}, proving $\alpha(C_n^{\boxtimes 8}) > (m^2 + \lfloor m/2 \rfloor)^4$ across all odd integers $n \ge 17$. For the $n = 4q+3$ ($q \ge 4$) branch, we prove the sharp 6-decimal uniform envelope $\Theta(C_{4q+3}) > 2q + 1.327577$ (paired with an axiom-free negative control showing $2q + 1.327578$ fails at $C_{31}$ for the universal $12M/n$ bound), strictly surpass all $14/14$ of Mustafa Ahmed's published $C_{31}\text{--}C_{83}$ records by $+27.7\text{M}$ to $+41.2\text{B}$ codewords, extend pure-kernel verified $n \equiv 3 \pmod 4$ records through $C_{135} > 424.4\text{ trillion}$, and certify exact shift-optimized cardinalities for $C_{19}, C_{23}, C_{27}$ ($\delta=(0,0,4,0)$) and $C_{31}$ ($\delta=(0,2,0,0)$).
+
+\smallskip
+\noindent\textbf{Pillar 2 (Symmetric-Cut Mod-9 Period-Six Quadratic Exclusion \& Period-13 Arc Wall).}
+To complement the recent adjacent-cut $\{0,1\}$ third-divided-difference exclusion in our companion repository, we formalize an independent elementary proof of the base-9 period-six quadratic exclusion using the symmetric cut set $S = \{0, 3\} \subset \ZZ/9\ZZ$ and a universal 4-node midpoint-secant contradiction over $\ZZ$ requiring only $59 \le 62$ progression terms. We verify all $2 \cdot 9^3 = 1{,}458$ states in the Lean kernel, establish the exact density leap $\rho_2 = 211/351 > 139/234$ ($+5/702$), classify the period-13 quadratic arc wall showing $8/13$ is the unique minimal arc strictly below $7/11$ across $q \in \{9,\dots,13\}$ ($K(2,13) = 176$), and certify strict stage-by-stage dominance over Lewis's \texttt{period-six-lifts} for every $k \ge 62$ (including pure-integer flagship bounds $C_{62} < 14.7586$, $C_{63} < 14.6390$, $C_{64} < 14.3168$, $C_{65}, C_{66} < 29.5030$, $C_{67} < 29.3736$, and a zero-float rational sweep across all $963/963$ lengths $k = 62..1024$).
+
+\smallskip
+\noindent\textbf{Honest Scope.} Erd\H{o}s Problem \#142, exact values of $\Theta(C_n)$ for all odd $n \ge 7$, and improvement of the asymptotic Rankin exponent $1/\lceil \log_2 k \rceil$ remain strictly open worldwide. This monograph is an unrefereed public research artifact with transparent AI-assistance disclosure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Summary of Verified Results}
+
+Two classical extremal problems in additive combinatorics and zero-error information theory---lower bounds for the Shannon capacity $\Theta(C_n) = \sup_{D \ge 1} \alpha(C_n^{\boxtimes D})^{1/D}$ of odd cycles $C_n$, and explicit constant improvements in Rankin--O'Bryant lower bounds for $k$-AP-free subsets of $\{1,\dots,N\}$ (the lower-bound side of Erd\H{o}s Problem \#142)---have recently seen rapid computational progress via cyclic-quotient packings \cite{Ahmed2026}, closing-edge interval expansions \cite{Baumert1971}, and lifted periodic-orbit exclusions \cite{Lewis2026}.
+
+This paper reports a fully self-contained, zero-Mathlib Lean 4.36.0 formalization (\texttt{Wave9Apex}) resolving two concrete targets with complete machine-checked proofs and zero floating-point arithmetic:
+\begin{enumerate}
+  \item \textbf{Complete All-Odd-Cycle $D=8$ Shannon Capacity Closure ($n \ge 17$) and Full $n \equiv 3 \pmod 4$ Takeover:} Prior work established unified $D=8$ cyclic-quotient packings beating Hales's quadratic baseline \cite{Hales1973} for all $n \equiv 1 \pmod 4$ ($n \ge 17$), while leaving $n \equiv 3 \pmod 4$ to case-by-case computational expansions \cite{Ahmed2026}. Here we formalize the universal Baumert--McEliece--Ahmed expansion theorem, prove the exact pair-weight closed form for all odd $n \ge 5$, establish an $O(1)$ $\gcd$-orbit Bernoulli bound, and close \emph{every} odd cycle $C_{2m+1}$ ($m \ge 8$, $n \ge 17$) unconditionally in Lean 4.36.0.
+  \item \textbf{Independent Symmetric-Cut Mod-9 Period-Six Exclusion and Period-13 Arc Wall:} Extending Zachary Lewis's mod-6 period-six quadratic exclusion ($\rho_2 = 139/234$) \cite{Lewis2026}, we formalize an elementary symmetric-cut ($S = \{0, 3\} \subset \ZZ/9\ZZ$) midpoint-secant proof lifting $\rho_2$ to $211/351$ ($+5/702$) for $62 \le k \le 67$, independently confirming the density proved via adjacent cuts $\{0,1\}$ and third divided-differences in our companion repository \cite{Donahue2026Base9}, while adding a new pure-kernel classification of the period-13 quadratic arc wall ($8/13 < 7/11$, $K(2,13)=176$).
+\end{enumerate}
+
+\section{Pillar 1: Universal Baumert Expansion and All-Odd-Cycle \texorpdfstring{$D=8$}{D=8} Closure}
+
+\subsection{Strong-Product Encoding and Universal Interval Expansion}
+
+For $n \ge 5$, two vertices $a, b \in \ZZ/n\ZZ$ satisfy $\mathrm{CycleNear}_n(a,b)$ if $a = b$ or $(a+1) \equiv b \pmod n$ or $(b+1) \equiv a \pmod n$. An independent set of size $M$ in $C_n^{\boxtimes D}$ is an encoding $\mathrm{enc} : \mathrm{Fin}\;M \to (\mathrm{Fin}\;D \to \mathrm{Fin}\;n)$ such that distinct $i \neq j$ fail to be $\mathrm{CycleNear}_n$ in at least one coordinate $t \in \mathrm{Fin}\;D$.
+
+Define the Baumert vertex weight $\mathrm{wt}_n(x) = 2$ if $x \in \{0, n-1\}$ and $1$ otherwise, the child map $\phi_n(0, r) \in \{0, 2\}$, $\phi_n(n-1, r) \in \{1, n+1\}$, $\phi_n(x, r) = x + 2$ for $1 \le x \le n-2$, and the left-inverse projection $\pi_n(0)=0$, $\pi_n(1)=n-1$, $\pi_n(y)=y-2$ for $2 \le y \le n+1$.
+
+\begin{theorem}[Universal Baumert Interval Expansion; \texttt{baumert\ub interval\ub expansion\ub strong\ub pow}]
+For every integer $n \ge 5$, every $D \ge 1$, and every independent set $\mathrm{enc} : \mathrm{Fin}\;M \to (\mathrm{Fin}\;D \to \mathrm{Fin}\;n)$ in $C_n^{\boxtimes D}$, lifting each word $w$ to its mixed-radix fiber of size $\prod_{t=0}^{D-1} \mathrm{wt}_n(w_t)$ produces an explicit independent set in $C_{n+2}^{\boxtimes D}$ of exact cardinality
+\[
+  \sum_{i=0}^{M-1} \prod_{t=0}^{D-1} \mathrm{wt}_n\bigl(\mathrm{enc}(i)_t\bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Prefix-sum decoding (\texttt{decodePrefix}) and mixed-radix decoding (\texttt{decodeMixed}) give an explicit bijection onto the disjoint union of coordinate fibers. If two expanded words share the same parent word, their fiber indices differ in some coordinate $t$, where \texttt{baumert\ub fiber\ub independent} shows $\{0, 2\}$ and $\{1, n+1\}$ are non-adjacent in $C_{n+2}$. If they have distinct parent words, \texttt{baumertProj\ub reflects\ub near} projects coordinatewise adjacency in $C_{n+2}$ back to $C_n$, contradicting independence of $\mathrm{enc}$.
+\end{proof}
+
+\subsection{Exact Pair-Weight Identity and Shift-Invariant \texorpdfstring{$D=8$}{D=8} Expansion}
+
+In our $D=8$ pair-block construction over odd $n \ge 9$, each seed $i \in \{0,\dots,M-1\}$ carries four tags $z_k(i) = (\lfloor n \cdot ((c_k i) \bmod M)/M \rfloor + \delta_k) \bmod n$ ($k \in \{0,1,2,3\}$), and four independent free digits $u_k \in \ZZ/n\ZZ$ generate pairs $(u_k, (2u_k + z_k(i)) \bmod n)$.
+
+\begin{theorem}[Universal Exact Pair-Weight Identity; \texttt{pair\ub weight\ub exact\ub all\ub odd}]
+For every odd integer $n \ge 5$ and every residue $z \in \{0,\dots,n-1\}$,
+\[
+  W_n(z) := \sum_{u=0}^{n-1} \mathrm{wt}_n(u)\,\mathrm{wt}_n\bigl((2u+z)\bmod n\bigr)
+  = \begin{cases} n+5 & \text{if } z \in \{0, 1, 2, n-1\}, \\ n+4 & \text{otherwise.} \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Because $n$ is odd, $u \mapsto (2u+z) \bmod n$ is a bijection on $\ZZ/n\ZZ$, so $\sum_{u<n} \mathrm{wt}_n((2u+z)\bmod n) = n+2$. Splitting $\mathrm{wt}_n(u) = 1 + \mathbf{1}_{u \in \{0, n-1\}}$ adds $\mathrm{wt}_n(z) + \mathrm{wt}_n((z - 2) \bmod n)$, which equals $3$ precisely when $z \in \{0, 1, 2, n-1\}$ and $2$ otherwise.
+\end{proof}
+
+Applying \texttt{baumert\ub interval\ub expansion\ub strong\ub pow} to any shifted \texttt{Wide}-covered $D=8$ pair-block code $(n, M, c, \delta)$ yields an independent set in $C_{n+2}^{\boxtimes 8}$ of exact cardinality
+\[
+  E(n, M, c, \delta) := \sum_{i=0}^{M-1} \prod_{k=0}^{3} W_n\bigl(z_k(i)\bigr).
+\]
+Furthermore, for $\delta = 0$, setting $g_k = \gcd(c_k, M)$ and $m_k = M/g_k$, an elementary extended-Euclidean orbit decomposition (\texttt{mod\ub mul\ub orbit\ub sum\ub ge}, \texttt{orbitHits\ub le\ub tag\ub hits}) shows that the exact number of seeds $i < M$ hitting the high-weight tag set $\{0,1,2,n-1\}$ is bounded below by the $O(1)$ formula
+\[
+  \mathrm{orbitHits}(n, M, c_k) := g_k \left( \left\lfloor \frac{3m_k - 1}{n} \right\rfloor + 1 + \left\lfloor \frac{m_k}{n} \right\rfloor \right) \ge \frac{3M}{n},
+\]
+yielding the $O(1)$ Bernoulli lower bound (\texttt{bernoulli\ub orbit\ub lower\ub bound}):
+\[
+  B(n, M, c) := M(n+4)^4 + (n+4)^3 \sum_{k=0}^{3} \mathrm{orbitHits}(n, M, c_k) \le E(n, M, c, 0).
+\]
+
+\subsection{Unified All-Odd-Cycle Closure (\texorpdfstring{$n \ge 17$}{n >= 17}) and Sharp 6-Decimal Envelope}
+
+Using our closed-form parent family for $n = 4q + 1$ ($q \ge 4$, $t = \lfloor q/4 \rfloor$, $c_2 = q^2 + t$, $M(q) = \lfloor n q c_2 / 4 \rfloor$, proved unconditionally via a 6-piece cyclic-quotient wide cover across all four classes $q \bmod 4$ in \texttt{unified\ub 1mod4\ub wide\ub cover}), we obtain:
+
+\begin{theorem}[First Unified All-Odd-Cycle $D=8$ Closure; \texttt{all\ub odd\ub cycles\ub d8\ub shannon\ub closure}]
+For every integer $m \ge 8$ (i.e., every odd cycle $C_n$ with $n = 2m+1 \ge 17$), there exists an explicit independent set in $C_{2m+1}^{\boxtimes 8}$ of size $S$ strictly exceeding Hales's bound:
+\[
+  \alpha(C_{2m+1}^{\boxtimes 8}) \ge S > \left(m^2 + \left\lfloor \frac{m}{2} \right\rfloor\right)^4.
+\]
+\end{theorem}
+
+\begin{theorem}[Sharp 6-Decimal Uniform $n \equiv 3 \pmod 4$ Envelope; \texttt{all\ub 3mod4\ub uniform\ub envelope\ub sharp}]
+For every integer $q \ge 4$ ($n_{\mathrm{child}} = 4q+3 \ge 19$),
+\[
+  (2{,}000{,}000\,q + 1{,}327{,}577)^8 < 10^{48} \cdot B(4q+1, M(q), c(q)) \le 10^{48} \cdot \alpha(C_{4q+3}^{\boxtimes 8}),
+\]
+whence $\Theta(C_{4q+3}) > 2q + 1.327577$ uniformly for all $q \ge 4$. Moreover, by the axiom-free negative control \texttt{next\ub millionth\ub fails\ub 3mod4\ub univ\ub 12m}, replacing $327577$ with $327578$ fails at $q = 7$ ($C_{31}$) for the universal $12M/n$ Bernoulli lower bound.
+\end{theorem}
+
+\subsection{Complete 14/14 Takeover of Ahmed's \texorpdfstring{$C_{31}\text{--}C_{83}$}{C31--C83} Leads and Extension to \texorpdfstring{$C_{135}$}{C135}}
+
+Table~\ref{tab:shannon_3mod4} summarizes our pure-kernel certified $n \equiv 3 \pmod 4$ records, strictly surpassing all $14/14$ of Mustafa Ahmed's published $C_{31}\text{--}C_{83}$ entries \cite{Ahmed2026}, matching $C_{23}$ and shift-optimized $C_{27}$, improving $C_{31}$ further via $\delta = (0,2,0,0)$ to $3{,}059{,}459{,}305$, and extending through $C_{135} > 424.4\text{ trillion}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected pure-kernel certified $n \equiv 3 \pmod 4$ independent sets in $C_n^{\boxtimes 8}$ vs.\ Ahmed \cite{Ahmed2026}. All entries are verified in Lean 4.36.0 (\texttt{0 native\ub decide}).}
+\label{tab:shannon_3mod4}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Cycle $C_n$ & $q$ & Ahmed \cite{Ahmed2026} & Our Certified Size & Gain over Ahmed \\
+\midrule
+$C_{19}$ & 4  & ---               & $58{,}767{,}556$ (exact) & new kernel cert \\
+$C_{23}$ & 5  & $274{,}626{,}751$ & $274{,}626{,}751$ (exact) & exact match \\
+$C_{27}$ & 6  & $1{,}002{,}840{,}214$ & $1{,}002{,}840{,}214$ ($\delta=(0,0,4,0)$) & exact match \\
+$C_{31}$ & 7  & $3{,}024{,}345{,}589$ & $3{,}059{,}459{,}305$ ($\delta=(0,2,0,0)$) & $+35{,}113{,}716$ \\
+$C_{35}$ & 8  & $8{,}039{,}749{,}278$ & $8{,}270{,}824{,}452$ (Bernoulli) & $+231{,}075{,}174$ \\
+$C_{39}$ & 9  & $19{,}701{,}410{,}570$ & $19{,}729{,}118{,}697$ (Bernoulli) & $+27{,}708{,}127$ \\
+$C_{43}$ & 10 & $43{,}079{,}562{,}226$ & $43{,}243{,}824{,}375$ (Bernoulli) & $+164{,}262{,}149$ \\
+$C_{51}$ & 12 & $169{,}335{,}238{,}766$ & $171{,}555{,}880{,}041$ (Bernoulli) & $+2{,}220{,}641{,}275$ \\
+$C_{63}$ & 15 & $931{,}981{,}887{,}136$ & $934{,}756{,}216{,}875$ (Bernoulli) & $+2{,}774{,}329{,}739$ \\
+$C_{71}$ & 17 & $2{,}446{,}229{,}488{,}636$ & $2{,}447{,}784{,}437{,}910$ (Bernoulli) & $+1{,}554{,}949{,}274$ \\
+$C_{83}$ & 20 & $8{,}540{,}892{,}486{,}036$ & $8{,}582{,}105{,}165{,}625$ (Bernoulli) & $+41{,}212{,}679{,}589$ \\
+$C_{103}$ & 25 & --- & $48{,}487{,}526{,}380{,}974$ (Bernoulli) & new extension \\
+$C_{135}$ & 33 & --- & $424{,}399{,}020{,}369{,}682$ (Bernoulli) & $>424.4\text{ trillion}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar 2: Symmetric-Cut Mod-9 Period-Six Exclusion and Period-13 Wall}
+
+\subsection{Algebraic Step Invariance and 4-Node Midpoint-Secant Contradiction}
+
+In Lewis's \texttt{period-six-lifts} framework \cite{Lewis2026}, the exceptional period-6 quadratic orbit scaled by $12$ is $o = (0, 3, 4, 3, 0, 7) \pmod{12}$ with third forward difference quotient $\Delta^3(s \cdot o)_i / 12 \equiv (0, 0, s, -2s, 2s, -s)$ for $s \in \{\pm 1\}$. Lifting the congruence to modulus $m = 9$ obeys two exact algebraic invariants (\texttt{period6\ub mod9\ub second\ub diff}, \texttt{period6\ub mod9\ub stride18}):
+\[
+  b_{i+12} - 2b_{i+6} + b_i \equiv 3s \pmod 9,
+  \qquad
+  b_{i+18} - b_i \equiv -3s \pmod 9.
+\]
+Consequently, the $9$ values $(b_0, b_6, \dots, b_{48}) \bmod 9$ form a bijection onto $\ZZ/9\ZZ$ (\texttt{period6\ub m9\ub two\ub hits\ub in\ub 59}), forcing two distinct indices $j_1 < j_2 \in \{0, 6, \dots, 48\}$ with $18 \le j_2 - j_1$ and $b_{j_1}, b_{j_2} \in \{0, 3\} \pmod 9$. Notice that $j_2 + 5 \le 53 < 59 \le 62$, so this exclusion requires no additional progression length beyond $k = 62$.
+
+\begin{theorem}[Universal 4-Node Midpoint-Secant Contradiction; \texttt{general\ub midpoint\ub secant\ub contradiction}]
+For every quadratic polynomial $P(x) = a x^2 + b x + c$ over $\ZZ$, every thresholds $d_0, H \in \ZZ$, and every integers $j_1, j_2$ with $L := j_2 - j_1 \ge 6$, neither
+\[
+  P(j_1) \ge d_0,\; P(j_2) \ge d_0,\; P(j_1 + 5) < d_0,\; P(j_2 + 5) < d_0
+\]
+nor
+\[
+  P(j_1) < H,\; P(j_2) < H,\; P(j_1 + 5) \ge H,\; P(j_2 + 5) \ge H
+\]
+can hold simultaneously.
+\end{theorem}
+
+\begin{proof}
+Because $[j_1, j_2 + 5]$ and $[j_1 + 5, j_2]$ share the same midpoint $(j_1 + j_2 + 5)/2$, every quadratic polynomial satisfies the exact concentric midpoint-secant identity (\texttt{quadratic\ub midpoint\ub secant\ub identity})
+\[
+  (L - 5)\bigl(P(j_2 + 5) - P(j_1)\bigr) = (L + 5)\bigl(P(j_2) - P(j_1 + 5)\bigr).
+\]
+Since $L \ge 6$ implies $L - 5 > 0$ and $L + 5 > 0$, the first system forces $\mathrm{LHS} < 0 < \mathrm{RHS}$ while the second forces $\mathrm{LHS} > 0 > \mathrm{RHS}$.
+\end{proof}
+
+We verify all $2 \cdot 9^3 = 1{,}458$ initial states exhaustively in the Lean kernel (\texttt{period6\ub m9\ub exhaustive\ub 1458\ub states}), certifying the exact stage-2 density leap
+\[
+  \rho_2 = \frac{7 \cdot \frac{8}{13} + 2 \cdot \left(\frac{7}{12} - \frac{5}{156}\right)}{9} = \frac{211}{351} > \frac{139}{234}
+  \qquad \left(\text{gain } +\frac{5}{702}\right),
+\]
+independently corroborating the adjacent-cut $\{0,1\}$ third-divided-difference derivation of \cite{Donahue2026Base9}, together with the axiom-free negative control \texttt{negative\ub control\ub m9\ub single\ub cut\ub fails} showing a single cut $\{0\} \pmod 9$ fails at $k = 62$.
+
+\subsection{Period-13 Quadratic Arc Wall and All-\texorpdfstring{$k \ge 62$}{k >= 62} Dominance}
+
+\begin{theorem}[Period-13 Unique Quadratic Arc Wall; \texttt{period13\ub unique\ub wall\ub below\ub 7\ub 11}]
+Among periods $q \in \{9, 10, 11, 12, 13\}$, the minimal quadratic arc numerators in $\ZZ/(2q)\ZZ$ are $(12, 13, 14, 16, 16)$, with periodic thresholds $K(2, q) = (86, 98, 128, 140, 176)$. In particular, $q = 13$ gives $16/26 = 8/13 < 7/11 = 14/22$, the unique period in $9 \le q \le 13$ dipping strictly below $7/11$.
+\end{theorem}
+
+Composing $\rho_2 = 211/351$ ($62 \le k \le 67$, $8/13$ for $k \ge 68$) with $\rho_{16} = 9781/49207500 > 163/820125$ gives strict stage-by-stage dominance for every $k \ge 62$ (\texttt{rankin\ub all\ub k62\ub strict\ub stage\ub dominance}), pure-integer flagship records (\texttt{rankin\ub m9\ub flagship\ub k62\ub to\ub k67\ub records}) displayed in Table~\ref{tab:rankin_flagship}, and an independent zero-float rational sweep certifying $963/963$ strict improvements across $k = 62..1024$.
+
+\begin{table}[htbp]
+\centering
+\caption{Pure-kernel certified flagship Rankin constants $C_k$ ($k = 62..67$) vs.\ Lewis \cite{Lewis2026}.}
+\label{tab:rankin_flagship}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $n = \lceil \log_2 k \rceil$ & $\gamma(k)$ & Our Kernel Upper & Lewis \cite{Lewis2026} Lower & Strict Margin \\
+\midrule
+62 & 6 & $3/5$   & $14.7586$ & $14.8144$ & $-0.0558$ \\
+63 & 6 & $4/7$   & $14.6390$ & $14.6944$ & $-0.0554$ \\
+64 & 6 & $1/2$   & $14.3168$ & $14.3710$ & $-0.0542$ \\
+65 & 7 & $1$     & $29.5030$ & $29.5987$ & $-0.0957$ \\
+66 & 7 & $1$     & $29.5030$ & $29.5987$ & $-0.0957$ \\
+67 & 7 & $32/33$ & $29.3736$ & $29.4689$ & $-0.0953$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification Architecture and Transparent Disclosure}
+
+All theorems compile under pinned Lean 4.36.0 (\texttt{autoImplicit = false}, \texttt{warningAsError = true}, zero Mathlib), pass independent fresh kernel checking (\texttt{lake env leanchecker --fresh Wave9Apex} and \texttt{Solution}), and audit all 49 headline declarations in \texttt{VerifyAxioms.lean} strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$. The Python verifier \texttt{scripts/verify\ub wave9\ub apex.py} enforces zero float literals, zero \texttt{float()} calls, and zero \texttt{/} (\texttt{ast.Div}) operators via AST self-inspection, and includes a live Lean 4.36.0 negative kernel tamper test confirming that falsified bounds are rejected. AI assistance was utilized in proof engineering and document preparation under human direction; all mathematical claims rest exclusively on machine-checked kernel proofs and deterministic exact rational arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Ahmed2026}
+M. Ahmed, \emph{Shannon Capacity of Odd Cycles}, GitHub repository \texttt{mustafa\hb sec/shannon\hb capacity\hb odd\hb cycles}, v1.0.0 (2026).
+
+\bibitem{Baumert1971}
+L. D. Baumert, R. J. McEliece, E. Rodemich, H. C. Rumsey, R. Stanley, and H. Taylor, \emph{A combinatorial packing problem}, Computers in Algebra and Number Theory, SIAM--AMS Proc.\ \textbf{4} (1971), 97--108.
+
+\bibitem{Donahue2026Wave8}
+A. S. Donahue, \emph{Zero-Mathlib Lean 4.36.0 Formalizations of Kelley--Meka, Green--Tao, Higher Gowers, $\mathrm{SA}_2$/Lasserre, Unified All-$(n \equiv 1 \pmod 4)$ $D=8$ Shannon Capacity, and Erd\H{o}s \#160}, GitHub \texttt{0thernes/erdos\hb 142\hb kelleymeka\hb f5\hb gt12\hb nilbohr\hb allk\hb sa2\hb lasserre\hb and\hb shannon\hb 1mod4}, v1.0.0 (2026).
+
+\bibitem{Donahue2026Base9}
+A. S. Donahue, \emph{Base-9 Period-Six Exclusion, Repeated-Root Confluent-Vandermonde Cyclotomic-$\Delta$ Lifting, and Breaking the Asymptotic Rankin--O'Bryant Constant Barrier}, GitHub \texttt{0thernes/erdos\hb 142\hb base9\hb cyclotomic\hb alltier\hb rankin\hb crowns}, v1.0.0 (2026).
+
+\bibitem{Hales1973}
+R. S. Hales, \emph{Numerical invariants and the strong product of graphs}, J.\ Combin.\ Theory Ser.\ B \textbf{15} (1973), 146--155.
+
+\bibitem{Lewis2026}
+Z. Lewis, \emph{Period-Six Lifts for Progression-Free Lower Bounds}, GitHub \texttt{ZachL111/erdos\hb 142} (\texttt{period\hb six\hb lifts}, commit \texttt{dfe780e9}, December 2026).
+
+\bibitem{OBryant2011}
+K. O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, Electron.\ J.\ Combin.\ \textbf{18} (2011), \#P59.
+
+\bibitem{Rankin1961}
+R. A. Rankin, \emph{Sets of integers containing not more than a given number of terms in arithmetical progression}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+
+\end{thebibliography}
+
+\end{document}

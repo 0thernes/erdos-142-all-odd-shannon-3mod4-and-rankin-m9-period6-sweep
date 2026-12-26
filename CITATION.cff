@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4.36.0 formalization or monograph, please cite it as below."
+title: "Unified All-Odd-Cycle D=8 Shannon Capacity Closure (n >= 17), Complete n == 3 (mod 4) Record Sweep (C_19..C_135), and Mod-9 Period-Six Quadratic Exclusion Dominating Rankin Progression-Free Lower Bounds for All k >= 62"
+type: software
+version: "1.0.0"
+date-released: "2026-12-26"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-all-odd-shannon-3mod4-and-rankin-m9-period6-sweep"
+license: Apache-2.0
+keywords:
+  - "Erdos Problem 142"
+  - "Shannon capacity of odd cycles"
+  - "Baumert-McEliece interval expansion"
+  - "Rankin progression-free lower bounds"
+  - "period-six quadratic exclusion"
+  - "Lean 4"
+  - "zero-Mathlib formal verification"

@@ -1,0 +1,55 @@
+'Wave9Apex.ShannonAllOdd.hasCycleStrongPowIndep_mono' does not depend on any axioms
+'Wave9Apex.ShannonAllOdd.cycle_strong_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.baumert_fiber_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.baumertProj_reflects_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.baumert_interval_expansion_strong_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave9Apex.ShannonAllOdd.pair_weight_exact_all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.shifted_pairblock_baumert_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.orbitHits_ge_three_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.mod_mul_orbit_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.orbitHits_le_tag_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.bernoulli_orbit_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.cyclic_quotient_packing_d8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.unified_1mod4_wide_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.all_3mod4_d8_exact_and_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.all_1mod4_d8_shannon_beats_hales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.all_3mod4_d8_shannon_beats_hales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.all_odd_cycles_d8_shannon_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.all_3mod4_uniform_envelope_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.next_millionth_fails_3mod4_univ_12m' does not depend on any axioms
+'Wave9Apex.ShannonAllOdd.shannon_3mod4_beats_all_14_ahmed_c31_to_c83' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave9Apex.ShannonAllOdd.shannon_3mod4_records_c87_to_c135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.ShannonAllOdd.shannon_3mod4_exact_shift_c19_c23_c27_c31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave9Apex.RankinM9.oPat_third_diff_div12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.period6_six_step_mod_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.period6_mod9_second_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.period6_mod9_stride18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.period6_m9_two_hits_in_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.quadratic_midpoint_secant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.general_midpoint_secant_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave9Apex.RankinM9.period6_m9_exhaustive_1458_states' does not depend on any axioms
+'Wave9Apex.RankinM9.period6_m9_density_and_optimality' does not depend on any axioms
+'Wave9Apex.RankinM9.period13_unique_wall_below_7_11' depends on axioms: [propext]
+'Wave9Apex.RankinM9.rankin_m9_stage_log2_certs' depends on axioms: [propext, Quot.sound]
+'Wave9Apex.RankinM9.rankin_m9_flagship_k62_to_k67_records' does not depend on any axioms
+'Wave9Apex.RankinM9.rankin_all_k62_strict_stage_dominance' depends on axioms: [propext]
+'Wave9Apex.RankinM9.negative_control_m9_single_cut_fails' depends on axioms: [propext, Quot.sound]
+'Wave9Apex.wave9_apex_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C9' does not depend on any axioms
+'Solution.solve_C10' depends on axioms: [propext]
+'Solution.solve_C11' depends on axioms: [propext, Quot.sound]
+'Solution.solve_C12' depends on axioms: [propext, Quot.sound]
